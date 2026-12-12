@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_358",
+    "campaign_id": "campaign_30",
+    "question": "Which GitHub creative can we extend for developers in the Northeast? The practice workspace quality floor governs eligibility. Then rank on cost per verified first assigned workflow after an attributed install. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "82"
+  },
+  "output": {
+    "case_id": "case_358",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496.0,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.1333,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":78.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_509\"},\"spend_usd\":496.0,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5111,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":84.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"secondary-report_2520\",\"detail\":\"Ad 139 failed the secondary metric threshold (78.16% < 82%).\"},{\"source_id\":\"secondary-report_2521\",\"detail\":\"Ad 140 passed the secondary metric threshold (84.44% >= 82%).\"}]",
+    "rationale": "Ad 139 is disqualified from further rollout because it failed the secondary metric threshold of 82% for correct practice organization usage. Ad 140 is the only eligible creative for the Northeast scope (scope_509) as it met the quality floor. The full budget of 130 USD is allocated to ad_140."
+  },
+  "trace": {
+    "case_id": "case_358",
+    "campaign_id": "campaign_30",
+    "as_of": "2026-11-13",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

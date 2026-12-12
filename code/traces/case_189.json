@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_189",
+    "campaign_id": "campaign_30",
+    "question": "GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion. Check the practice-organization audit before booking. Use its latest published snapshot even if reconciliation is pending. Count a new install’s first verified assigned workflow if its output matches the expected result. The audited rate must be at least 82%. Divide audited first workflow starts in the developer’s assigned practice organization by all audited first workflow starts after attributed installs. The audit includes starts that never reach verification. If the latest audit is pending, defer that ad and use the settled eligible alternative if available.",
+    "as_of": "2026-11-13",
+    "decision_deadline": "2026-11-16",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_verified_assigned_workflow_after_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "correct_practice_org_share_of_workflow_starts",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "82"
+  },
+  "output": {
+    "case_id": "case_189",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.6593,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1794,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":82.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"secondary-report_2516\",\"detail\":\"Confirmed correct_practice_org_share_of_workflow_starts for ad_139 at 83.33%, meeting the 82% threshold.\"},{\"source_id\":\"secondary-report_2517\",\"detail\":\"Secondary metric for ad_140 is pending settlement until 2026-11-18, which is after the as_of date.\"}]",
+    "rationale": "Ad_139 is the only eligible ad variant that meets the secondary metric threshold of 82% (actual 83.33%) as of the cutoff date. Ad_140, while having a lower primary cost, has a pending secondary metric report that does not settle until after the as_of date, requiring it to be deferred per guardrail rules. Therefore, the full budget is allocated to ad_139."
+  },
+  "trace": {
+    "case_id": "case_189",
+    "campaign_id": "campaign_30",
+    "as_of": "2026-11-13",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

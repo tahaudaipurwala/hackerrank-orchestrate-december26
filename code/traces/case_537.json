@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_537",
+    "campaign_id": "campaign_12",
+    "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-14",
+    "decision_deadline": "2026-01-18",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "output": {
+    "case_id": "case_537",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.7186,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3869,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_3846\",\"detail\":\"Ad_55 achieved 65 outcomes in Northeast.\"},{\"source_id\":\"ad-limit_415\",\"detail\":\"Ad_55 approved for 65 USD in scope_996.\"}]",
+    "rationale": "Ad_55 significantly outperformed ad_54 in the Northeast scope (7.39 vs 13.72 cost per outcome) and met the secondary metric guardrail. We are allocating the approved budget to ad_55 in both Northeast and West Coast scopes."
+  },
+  "trace": {
+    "case_id": "case_537",
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-14",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

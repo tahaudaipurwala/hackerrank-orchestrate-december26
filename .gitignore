@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+sample_pred.csv
+code/sample_traces/
+code/evaluation/sample_usage.md
+code_submission.zip

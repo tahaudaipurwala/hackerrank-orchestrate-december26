@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_389",
+    "campaign_id": "campaign_12",
+    "question": "Sales signed off on a minimum share of relevant companies in the booking sample. Which Northeast Ramp ad should get the next budget at the lowest cost per attended qualifying demo? Each eligible company counts once after attendance. The audited rate must be at least 75%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "target_company_share_of_booked_demos",
+    "secondary_operator": ">=",
+    "secondary_limit_pct": "75"
+  },
+  "output": {
+    "case_id": "case_389",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.1727,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":75.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.2942,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":72.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"secondary-report_2509\",\"detail\":\"Ad_54 met the 75% target company share requirement.\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"Ad_55 failed the 75% target company share requirement.\"}]",
+    "rationale": "Ad_54 is the only variant that meets the secondary metric guardrail (target company share >= 75%). Despite ad_55 having a lower primary cost, it is disqualified by the guardrail, so we are allocating the budget to ad_54."
+  },
+  "trace": {
+    "case_id": "case_389",
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-15",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

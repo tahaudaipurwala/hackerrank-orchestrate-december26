@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_401",
+    "campaign_id": "campaign_10",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $120. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+    "as_of": "2026-08-19",
+    "decision_deadline": "2026-08-22",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_ai_factory_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_401",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"spend_usd\":434.04,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5213,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.03,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"spend_usd\":434.04,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0283,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (Current Copy)\",\"Treatment (Explicit Audience Callout)\"],\"varied\":[\"Ad Copy\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Budget\"],\"decision_rule\":\"Test if explicit audience callout improves conversion rate while maintaining secondary metric limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_570\",\"detail\":\"Current signed spend clearance for ad_46 is $70.\"},{\"source_id\":\"ad-limit_571\",\"detail\":\"Current signed spend clearance for ad_47 is $50.\"}]",
+    "rationale": "Allocations are set based on current signed spend clearance for each placement. A test is proposed to evaluate if explicit audience callouts in the copy improve performance."
+  },
+  "trace": {
+    "case_id": "case_401",
+    "campaign_id": "campaign_10",
+    "as_of": "2026-08-19",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 2
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_367",
+    "campaign_id": "campaign_03",
+    "question": "Which additional spend can we actually use for first fulfilled orders before the next operating cutoff? Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "as_of": "2026-06-03",
+    "decision_deadline": "2026-06-05",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "first_fulfilled_attributed_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_367",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_879\"},\"spend_usd\":742.91,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5858,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"spend_usd\":742.91,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1638,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_301\",\"detail\":\"Operations approval for scope_879 (Seattle) set max_spend_usd to 0.0 as of 2026-06-02, preventing further allocation.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Approved local backup capacity for scope_880 (Boston) allows for 65.0 USD in spend.\"}]",
+    "rationale": "Scope 879 (Seattle) is ineligible for further spend due to an operational limit of 0.0 USD effective 2026-06-02. Scope 880 (Boston) remains eligible with an approved capacity of 65.0 USD. Both ad_13 and ad_12 met the secondary metric guardrail (uninstall rate < 10%), but only ad_12 has available capacity in the approved scope."
+  },
+  "trace": {
+    "case_id": "case_367",
+    "campaign_id": "campaign_03",
+    "as_of": "2026-06-03",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 9
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

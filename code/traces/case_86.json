@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_86",
+    "campaign_id": "campaign_27",
+    "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": "160",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_86",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.836,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.5525,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"Opening scene\",\"proposed_change\":\"Ensure the train rider is visibly holding the Salted Caramel Creme bar in the opening second (00:00-00:01).\",\"reference\":\"delivery_1995\",\"reason\":\"The commuter-story placement requires the bar to be held by the rider to meet the signed trafficking handoff requirements.\",\"source_id\":\"ad-limit_867\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_86\",\"arms\":[\"arm_01 (ad_209)\",\"arm_02 (ad_208)\"],\"varied\":[\"ad_variant_id\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"offer\",\"destination\"],\"finding\":\"ad_208 achieved a lower cost per outcome (7.84 USD) compared to ad_209 (10.55 USD) while maintaining a lower substitution rate.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_208 (current)\",\"ad_208 (modified opening)\"],\"varied\":[\"opening_shot_clarity\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"copy\"],\"decision_rule\":\"Test if a more explicit product hold in the first second improves conversion rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_867\",\"detail\":\"Signed trafficking handoff requires the commuter-story placement to show the rider holding the bar.\"}]",
+    "rationale": "Ad_208 is the clear winner based on cost per outcome and substitution rate. The rollout should prioritize ad_208, ensuring the creative meets the specific commuter-story requirement of showing the bar being held in the opening."
+  },
+  "trace": {
+    "case_id": "case_86",
+    "campaign_id": "campaign_27",
+    "as_of": "2026-05-07",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

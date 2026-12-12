@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_326",
+    "campaign_id": "campaign_13",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-09",
+    "decision_deadline": "2026-04-12",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_326",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.812,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.812,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_61\",\"element\":\"ad_copy\",\"proposed_change\":\"Maintain current copy including 'scheduled-post preview' and 'Scheduling checklist' as it meets placement requirements.\",\"reference\":\"ad_61\",\"reason\":\"Ad 61 meets the placement approval requirement for including the checklist and preview wording, and it outperformed ad 58 on the secondary failure rate metric (8.2% vs 9.68%).\",\"source_id\":\"delivery_2182\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2182\",\"detail\":\"Ad 61 achieved a 8.2% failure rate, which is below the 12% limit.\"},{\"source_id\":\"delivery_2181\",\"detail\":\"Ad 58 achieved a 9.68% failure rate, which is below the 12% limit but higher than ad 61.\"}]",
+    "rationale": "Ad 61 is selected for the full allocation of 135 USD because it satisfies the placement approval requirement (including the scheduling checklist) and demonstrates a lower two-channel publication failure rate (8.2%) compared to ad 58 (9.68%). Both ads met the primary and secondary metric thresholds."
+  },
+  "trace": {
+    "case_id": "case_326",
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-09",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 6,
+      "input_tokens": 26211,
+      "output_tokens": 6614
+    }
+  }
+}

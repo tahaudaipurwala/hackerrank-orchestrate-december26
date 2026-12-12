@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_213",
+    "campaign_id": "campaign_13",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for first verified two-channel cross-posts? Explain which breakdown matters. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_213",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_774\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_774\"},\"spend_usd\":209.01,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.6668,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1499\",\"detail\":\"ad_58 in scope_774 achieved the most efficient cost per outcome (3.67) among eligible variants.\"}]",
+    "rationale": "The breakdown by channel and ad variant shows ad_58 in scope_774 is the most efficient for first verified cross-posts. All variants meet the secondary metric limit."
+  },
+  "trace": {
+    "case_id": "case_213",
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-10",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 3,
+        "deliveries_count": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

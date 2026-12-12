@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_468",
+    "campaign_id": "campaign_26",
+    "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+    "as_of": "2026-06-18",
+    "decision_deadline": "2026-06-21",
+    "budget_usd": "155",
+    "objective": "net_value",
+    "success_event": "retained_eligible_coastal_collection_order",
+    "outcome_value_usd": "42.0",
+    "incentive_cost_usd": "",
+    "secondary_metric": "coastal_collection_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"net_value\",\"value\":9821.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"net_value\",\"value\":7049.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_365\",\"detail\":\"Confirmed local operational approval for scope_947 with a max spend of 155 USD.\"},{\"source_id\":\"secondary-report_1833\",\"detail\":\"Return rate for ad_123 is 4.76%, which is below the 8% limit.\"}]",
+    "rationale": "Based on the operational approval effective 2026-06-17, ad_123 in scope_947 is authorized for the full remaining budget of 155 USD. Both ad_123 and ad_124 have confirmed secondary metrics (return rates) well within the 8% limit, justifying the allocation."
+  },
+  "trace": {
+    "case_id": "case_468",
+    "campaign_id": "campaign_26",
+    "as_of": "2026-06-18",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 5
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

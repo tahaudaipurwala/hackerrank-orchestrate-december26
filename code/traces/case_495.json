@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_495",
+    "campaign_id": "campaign_28",
+    "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-25",
+    "decision_deadline": "2026-08-28",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546.0,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_184\",\"ad_131\"],\"varied\":[\"creative_structure\"],\"held_fixed\":[\"audience\",\"platform\",\"cta\"],\"decision_rule\":\"Test if placing the draft-to-publish step before the high-level benefit improves conversion rate while maintaining failure rate < 10%.\",\"estimated_cost_usd\":120.0,\"available_for_test_usd\":120.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2441\",\"detail\":\"Confirmed primary metric 6.5 USD and secondary metric 8.33% for ad_131.\"},{\"source_id\":\"delivery_2442\",\"detail\":\"Confirmed primary metric 9.1 USD and secondary metric 6.94% for ad_132.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"Current signed spend clearance for ad_131 is 70 USD.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"Current signed spend clearance for ad_132 is 50 USD.\"}]",
+    "rationale": "The total budget of 120 USD is fully allocated to the existing high-performing placements (ad_131 and ad_132) based on current signed spend clearances. Both ads meet the secondary metric guardrail of <10% failure rate. A future test is proposed to compare ad_184 (draft-to-publish focus) against ad_131 to address the creative structure question."
+  },
+  "trace": {
+    "case_id": "case_495",
+    "campaign_id": "campaign_28",
+    "as_of": "2026-08-25",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 5
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

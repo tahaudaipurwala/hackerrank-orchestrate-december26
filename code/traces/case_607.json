@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_607",
+    "campaign_id": "campaign_08",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2356 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+    "as_of": "2026-11-08",
+    "decision_deadline": "2026-11-12",
+    "budget_usd": "155",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_eligible_trade_in_estimate",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_estimate_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_607",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1367\"},\"spend_usd\":903.21,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.474,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2353\",\"detail\":\"Ad 37 in scope 1367 shows a cost per outcome of 5.47 USD, which is more efficient than Ad 38 (7.46 USD).\"}]",
+    "rationale": "Ad 37 is the most efficient performer for the target audience. Delivery 2356 is not a valid benchmark as it lacks qualifying outcomes."
+  },
+  "trace": {
+    "case_id": "case_607",
+    "campaign_id": "campaign_08",
+    "as_of": "2026-11-08",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 3,
+        "deliveries_count": 4
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_106",
+    "campaign_id": "campaign_25",
+    "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-18",
+    "decision_deadline": "2026-07-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_106",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1487,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"copy\",\"proposed_change\":\"Incorporate a 'clear calls' benefit claim inspired by Anker soundcore's messaging.\",\"reference\":\"ad_122\",\"reason\":\"Peer creative (ad_122) successfully highlights call clarity, which can be adapted to improve engagement for JBL Soundgear Clips.\",\"source_id\":\"delivery_2014\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2011\",\"detail\":\"Confirmed performance for ad_117 in California.\"},{\"source_id\":\"delivery_2014\",\"detail\":\"Peer benchmark for call clarity messaging.\"}]",
+    "rationale": "Ad_117 maintains a strong CPA of 5.15 USD and meets the return rate limit. We will allocate the remaining budget to this ad while testing a new copy angle inspired by peer performance."
+  },
+  "trace": {
+    "case_id": "case_106",
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-18",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

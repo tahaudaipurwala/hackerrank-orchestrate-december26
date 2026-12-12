@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_274",
+    "campaign_id": "campaign_01",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2132 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+    "as_of": "2026-01-31",
+    "decision_deadline": "2026-02-03",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_274",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.3019,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.4025,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"Visual Consistency\",\"proposed_change\":\"Replace AI-generated imagery (ad_05) with high-fidelity photography showing correct physics and proper furniture anchoring to improve trust and conversion.\",\"reference\":null,\"reason\":\"Ad_05 exhibits AI artifacts including hand distortion and impossible physics, which may negatively impact brand perception and user trust.\",\"source_id\":\"ad_05\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2129\",\"detail\":\"Ad_01 in scope_1202 achieved a confirmed cost per outcome of 6.30 USD with a rejection rate of 9.09 percent, meeting the secondary metric limit.\"},{\"source_id\":\"delivery_2130\",\"detail\":\"Ad_05 in scope_1202 achieved a confirmed cost per outcome of 8.40 USD with a rejection rate of 9.23 percent, meeting the secondary metric limit but performing worse than ad_01.\"}]",
+    "rationale": "Ad_01 is the top-performing creative in the target scope (scope_1202) with a lower cost per outcome (6.30 USD) compared to ad_05 (8.40 USD). Both ads meet the secondary metric guardrail of <12 percent rejection rate. Therefore, the full budget of 120 USD is allocated to ad_01 in scope_1202 to maximize confirmed eligible kit requests."
+  },
+  "trace": {
+    "case_id": "case_274",
+    "campaign_id": "campaign_01",
+    "as_of": "2026-01-31",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 3,
+        "deliveries_count": 4,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 9
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

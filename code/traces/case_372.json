@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_372",
+    "campaign_id": "campaign_25",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders? Explain which breakdown matters. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_372",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6879,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_118\",\"proposed_change\":\"Maintain current creative strategy focusing on everyday workout settings as it demonstrates the lowest cost per retained order.\",\"reference\":\"00:00-00:05\",\"reason\":\"The workout-focused demo in ad_118 achieved a 4.69 USD cost per retained order, significantly outperforming other variants.\",\"source_id\":\"delivery_1673\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1673\",\"detail\":\"Ad 118 in scope 886 achieved the lowest cost per retained order (4.69 USD) with a return rate of 6.0%, well within the 10% limit.\"},{\"source_id\":\"case_372\",\"detail\":\"Scope 886 is the only eligible scope for the remaining budget of 150 USD.\"}]",
+    "rationale": "Ad 118 in scope 886 (California, desktop) is the most efficient performer with a cost per retained order of 4.69 USD and a return rate of 6.0%, which is safely below the 10% threshold. Given that scope 886 is the only eligible scope for the remaining budget, the full 150 USD is allocated here to maximize retained orders."
+  },
+  "trace": {
+    "case_id": "case_372",
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-17",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 3,
+        "deliveries_count": 6,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 9
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

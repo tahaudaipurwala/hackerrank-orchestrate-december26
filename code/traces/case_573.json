@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_573",
+    "campaign_id": "campaign_24",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_573",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.2629,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5746,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1341\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":324,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1611,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1339\"},\"spend_usd\":821.28,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2321\",\"detail\":\"Delivery 2321 in scope_1339 only tracked outbound clicks (2,112), leaving primary outcomes and secondary metrics unavailable.\"},{\"source_id\":\"delivery_2318\",\"detail\":\"Delivery 2318 for ad_113 achieved 204 verified published projects at $4.2629 per outcome with a 7.32% failure rate.\"},{\"source_id\":\"delivery_2319\",\"detail\":\"Delivery 2319 for ad_114 achieved 156 verified published projects at $5.5746 per outcome with a 6.38% failure rate.\"}]",
+    "rationale": "Delivery 2321 cannot serve as a usable benchmark because it tracked only outbound clicks and lacks both qualifying outcome data and verification failure rate measurements. In eligible scope_1340, both ad_113 and ad_114 met the secondary failure cap (7.32% and 6.38% <= 10.0%), but ad_113 delivered a lower cost per verified first published working project ($4.2629 vs. $5.5746). Therefore, the full $145 is allocated to ad_113 in scope_1340."
+  },
+  "trace": {
+    "case_id": "case_573",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-08",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 3,
+        "deliveries_count": 4
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

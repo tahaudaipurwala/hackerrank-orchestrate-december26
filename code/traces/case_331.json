@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_331",
+    "campaign_id": "campaign_19",
+    "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_2187 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+    "as_of": "2026-11-21",
+    "decision_deadline": "2026-11-24",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "first_paid_delivered_eligible_app_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_order_delivery_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_331",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"spend_usd\":778.61,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2967,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Incorporate a clear call-to-action regarding PIN-code serviceability, inspired by the Meesho ad_91 which highlights specific benefits like 'Free Delivery' and 'Easy returns' to reduce friction.\",\"reference\":\"ad_91\",\"reason\":\"Peer creative ad_91 successfully drives outcomes by explicitly mentioning service benefits, which can help qualify users earlier in the funnel.\",\"source_id\":\"delivery_736\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current copy\",\"Copy with explicit PIN-code serviceability check\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"The variant with the lower first_order_delivery_failure_rate and lower cost_per_outcome will be scaled.\",\"estimated_cost_usd\":120.0,\"available_for_test_usd\":120.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2187\",\"detail\":\"Reference delivery for Hyderabad performance analysis.\"},{\"source_id\":\"delivery_2184\",\"detail\":\"Confirmed performance for ad_85 in scope_1243.\"}]",
+    "rationale": "Ad_85 is the top performer in Hyderabad with a 6.25% failure rate, well within the 10% limit. Meesho's ad_91 demonstrates that explicit benefit-driven copy improves conversion, supporting a test of similar messaging for Flipkart."
+  },
+  "trace": {
+    "case_id": "case_331",
+    "campaign_id": "campaign_19",
+    "as_of": "2026-11-21",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 5,
+      "input_tokens": 55333,
+      "output_tokens": 6705
+    }
+  }
+}

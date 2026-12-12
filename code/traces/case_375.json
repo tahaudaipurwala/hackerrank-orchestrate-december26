@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_375",
+    "campaign_id": "campaign_24",
+    "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $130. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-04",
+    "decision_deadline": "2026-02-07",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5118,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0636,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow_check_timing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"Fund ad_114 further if workflow check timing reduces cost per outcome while keeping failure rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_554\",\"detail\":\"ad_113 in scope_1415 spend clearance capped at $82.00 effective 2026-02-03.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"ad_114 in scope_1416 spend clearance capped at $63.00 effective 2026-02-03.\"},{\"source_id\":\"delivery_2420\",\"detail\":\"ad_113 delivered 102 verified projects with a confirmed CPO of $6.5118 and 7.69% failure rate.\"},{\"source_id\":\"delivery_2421\",\"detail\":\"ad_114 delivered 66 verified projects with a confirmed CPO of $10.0636 and 7.45% failure rate.\"}]",
+    "rationale": "Both ad_113 in scope_1415 and ad_114 in scope_1416 have confirmed historical results meeting the <=10% secondary failure rate threshold (7.69% and 7.45% respectively). Adhering to the latest signed spend clearance effective 2026-02-03, ad_113 receives $82.00 in scope_1415 and ad_114 receives $63.00 in scope_1416, exactly totaling the $145 budget with $0 unallocated."
+  },
+  "trace": {
+    "case_id": "case_375",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-04",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 2
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_237",
+    "campaign_id": "campaign_04",
+    "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1356,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"Visuals\",\"proposed_change\":\"Use the silent graphic cut as specified in the production note.\",\"reference\":\"ad-limit_677\",\"reason\":\"The production note explicitly requires the silent graphic cut for this placement, showing the gift promise and search line in the first second.\",\"source_id\":\"ad-limit_677\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_677\",\"detail\":\"Production note requiring the silent graphic cut for scope_1181.\"},{\"source_id\":\"delivery_2100\",\"detail\":\"Performance data for ad_21 in scope_1181.\"}]",
+    "rationale": "Ad_21 is confirmed as the bookable unit for this placement. It meets the secondary metric requirement (5.0% <= 8%) and has a strong cost per outcome of $5.14. The silent graphic cut must be used per the production note."
+  },
+  "trace": {
+    "case_id": "case_237",
+    "campaign_id": "campaign_04",
+    "as_of": "2026-12-11",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

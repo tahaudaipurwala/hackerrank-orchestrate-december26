@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_115",
+    "campaign_id": "campaign_02",
+    "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+    "as_of": "2026-12-17",
+    "decision_deadline": "2026-12-20",
+    "budget_usd": "125",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "net_fulfilled_featured_apple_unit",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "late_gift_fulfillment_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "6"
+  },
+  "output": {
+    "case_id": "case_115",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"spend_usd\":801.44,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":128.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_705\"},\"spend_usd\":801.44,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":80.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"Fine Print\",\"proposed_change\":\"Remove anachronistic references to iOS 27 and 2026 study dates.\",\"reference\":\"Fine print references iOS 27 and a study conducted in July–Aug, 2026.\",\"reason\":\"The current fine print contains future-dated information that undermines ad credibility and authenticity.\",\"source_id\":\"ad_09\"},{\"ad_variant_id\":\"ad_11\",\"element\":\"Product Visuals\",\"proposed_change\":\"Replace concept rendering with official product imagery.\",\"reference\":\"Image depicts AirPods Max 2, a product that does not exist officially.\",\"reason\":\"The ad uses a non-existent product model, which may mislead consumers and violate brand guidelines.\",\"source_id\":\"ad_11\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2930\",\"detail\":\"Confirmed 128 net fulfilled units for ad_09 in scope_704.\"},{\"source_id\":\"secondary-report_1460\",\"detail\":\"Confirmed late fulfillment rate of 1.96% for ad_09, well within the 6% limit.\"},{\"source_id\":\"ad-limit_155\",\"detail\":\"Operations approval for ad_09 in scope_704 confirms $125 capacity.\"}]",
+    "rationale": "Ad_09 in scope_704 has demonstrated strong performance with 128 net fulfilled units and a late fulfillment rate of 1.96%, which is well below the 6% threshold. Based on the operations approval (ad-limit_155), the full $125 budget is allocated to this high-performing placement. Ad_11 in scope_705 also met performance criteria but is not prioritized for additional funding due to the budget cap and the need to focus on the most efficient confirmed outcome path."
+  },
+  "trace": {
+    "case_id": "case_115",
+    "campaign_id": "campaign_02",
+    "as_of": "2026-12-17",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

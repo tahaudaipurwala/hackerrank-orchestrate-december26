@@ -1,0 +1,49 @@
+{
+  "request": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-07-03",
+    "decision_deadline": "2026-07-07",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "fulfilled_eligible_first_grocery_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.80",
+    "secondary_metric": "substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_343",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "160",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":683.04,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_18\",\"detail\":\"Campaign brief and request parameters evaluated at cutoff 2026-07-03.\"},{\"source_id\":\"scope_500\",\"detail\":\"Scope eligibility=1 and max_spend_usd=160.0.\"},{\"source_id\":\"scope_501\",\"detail\":\"Scope eligibility=0 and max_spend_usd=None.\"},{\"source_id\":\"delivery_1075\",\"detail\":\"Delivery for ad_81 in scope_500 with spend $683.04.\"},{\"source_id\":\"delivery_1076\",\"detail\":\"Delivery for ad_82 in scope_500 with spend $683.04.\"},{\"source_id\":\"delivery_1077\",\"detail\":\"Delivery for ad_81 in scope_501 with spend $683.04.\"}]",
+    "rationale": "As of 2026-07-03, no eligible ad and scope combination has confirmed substitution_rate (<= 10%) performance within spend caps. All $160 of the $160 budget remains unallocated."
+  },
+  "trace": {
+    "case_id": "case_343",
+    "campaign_id": "campaign_18",
+    "as_of": "2026-07-03",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "llm_unavailable_fallback",
+        "error": "All free-tier models unavailable: None"
+      }
+    ]
+  },
+  "usage_delta": {}
+}

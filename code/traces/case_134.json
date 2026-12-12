@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_134",
+    "campaign_id": "campaign_04",
+    "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+    "as_of": "2026-12-12",
+    "decision_deadline": "2026-12-14",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_134",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"spend_usd\":506.16,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3744,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Use 'See Details' instead of 'Learn More'.\",\"reference\":\"ad_148\",\"reason\":\"The treatment (ad_148) with the 'See Details' CTA significantly improved cost per confirmed claim ($3.37 vs $7.67) compared to the control.\",\"source_id\":\"ab-test_134\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_134\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"ad_copy\",\"audience\",\"platform\",\"placement\"],\"finding\":\"Changing the CTA to 'See Details' improved conversion efficiency.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_547\",\"detail\":\"Ad_148 outperformed ad_21 in Greater London.\"}]",
+    "rationale": "Ad_148 is the clear winner in Greater London, delivering a cost per confirmed claim of $3.37 compared to $7.67 for the control. It meets all secondary metric guardrails."
+  },
+  "trace": {
+    "case_id": "case_134",
+    "campaign_id": "campaign_04",
+    "as_of": "2026-12-12",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

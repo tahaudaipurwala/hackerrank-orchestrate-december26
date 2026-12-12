@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_515",
+    "campaign_id": "campaign_16",
+    "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $150. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-19",
+    "decision_deadline": "2026-05-21",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_515",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1142,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.6485,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control: Ad with generic headline\",\"Test: Ad with specific parlour name in headline\"],\"varied\":[\"Headline copy\"],\"held_fixed\":[\"Visuals\",\"CTA\",\"Targeting\"],\"decision_rule\":\"If the test variant shows a statistically significant reduction in location-related errors (invalid campaign code rate) compared to the control, roll out the specific headline variant.\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":150.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_598\",\"detail\":\"Signed spend clearance for ad_72 in scope_1437 is $85.00.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"Signed spend clearance for ad_71 in scope_1438 is $65.00.\"},{\"source_id\":\"secondary-report_2456\",\"detail\":\"ad_72 secondary metric (8.0%) meets the limit (<=10%).\"},{\"source_id\":\"secondary-report_2457\",\"detail\":\"ad_71 secondary metric (9.09%) meets the limit (<=10%).\"}]",
+    "rationale": "The total budget of $150 is fully allocated to the current placements based on the signed spend clearance limits effective 2026-05-18. Both ad_72 and ad_71 have confirmed secondary metrics that meet the required limit of 10%. A proposed A/B test is recommended to address the client's question regarding whether specific parlour naming in headlines reduces location errors, utilizing the full $150 budget for the test phase."
+  },
+  "trace": {
+    "case_id": "case_515",
+    "campaign_id": "campaign_16",
+    "as_of": "2026-05-19",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

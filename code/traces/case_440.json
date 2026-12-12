@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_440",
+    "campaign_id": "campaign_06",
+    "question": "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-household count for this booking. Use the fixed quotes from the live account note and check the transfer failure rate. Count one eligible household after four lines are active and required number transfers settle within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": "145",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_440",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_556\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":64.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1160\",\"detail\":\"Ad 28 historical performance in scope 556: 88 outcomes for $447.08 spend, 7.69% failure rate.\"},{\"source_id\":\"delivery_1161\",\"detail\":\"Ad 29 historical performance in scope 556: 64 outcomes for $447.08 spend, 7.46% failure rate.\"},{\"source_id\":\"ad-limit_710\",\"detail\":\"Signed booking for ad 28 in scope 556 is $65.\"},{\"source_id\":\"ad-limit_712\",\"detail\":\"Signed booking for ad 29 in scope 556 is $138.\"}]",
+    "rationale": "Ad 28 is selected for the $65 block because it demonstrates a higher historical outcome count (88 vs 64) compared to Ad 29. Ad 29's required block price of $138 exceeds the remaining budget after accounting for the Ad 28 placement ($145 - $65 = $80). Both ads meet the secondary metric guardrail of <10% transfer failure rate."
+  },
+  "trace": {
+    "case_id": "case_440",
+    "campaign_id": "campaign_06",
+    "as_of": "2026-03-13",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

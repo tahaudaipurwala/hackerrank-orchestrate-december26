@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_578",
+    "campaign_id": "campaign_23",
+    "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+    "as_of": "2026-10-21",
+    "decision_deadline": "2026-10-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+  },
+  "output": {
+    "case_id": "case_578",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":223.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":265.64,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1085,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"ad_copy\",\"proposed_change\":\"Update copy to explicitly state: 'Open the assigned Payment Link in test mode before starting checkout.'\",\"reference\":\"ad_177\",\"reason\":\"Ad_107 has zero settled outcomes in scope_632. Adding explicit instructions to the copy may improve conversion clarity.\",\"source_id\":\"outcome-report_2688\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107 (original)\",\"ad_177 (revised copy)\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"platform\",\"creative_visuals\"],\"decision_rule\":\"Test ad_107 vs ad_177 to determine if explicit test-mode instructions improve conversion rate for ad_107.\",\"available_for_test_usd\":70.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2688\",\"detail\":\"Confirmed zero completed test checkouts for ad_107 in scope_632 as of 2026-10-21.\"},{\"source_id\":\"outcome-report_2686\",\"detail\":\"Ad_108 achieved 52 outcomes at a cost of 5.11 USD per outcome in scope_632.\"}]",
+    "rationale": "Ad_107 has failed to generate any settled outcomes in scope_632 despite significant spend. Per the account note, I am recommending a creative test for ad_107 using the revised copy found in ad_177. Ad_108 remains the high-performing variant and is allocated the remaining budget to maintain momentum."
+  },
+  "trace": {
+    "case_id": "case_578",
+    "campaign_id": "campaign_23",
+    "as_of": "2026-10-21",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 11
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 4,
+      "input_tokens": 45593,
+      "output_tokens": 3615
+    }
+  }
+}

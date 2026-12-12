@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_63",
+    "campaign_id": "campaign_06",
+    "question": "AT&T can book just one activation block in Dallas–Fort Worth. Which produces more completed four-line households before the cutoff for this offer? Use the signed block quotes and keep the household transfer-failure ceiling. Credit one eligible household when four distinct lines are active and required transfers finish within seven days of the ad click. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-03-13",
+    "decision_deadline": "2026-03-17",
+    "budget_usd": "145",
+    "objective": "max_confirmed_outcomes",
+    "success_event": "four_distinct_lines_active_and_ports_complete",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "number_transfer_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_63",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_345\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "83",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":64.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":48.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_838\",\"detail\":\"Ad 29 historical performance in scope 345: 64 outcomes for 414.16 USD spend, 7.46% transfer failure rate.\"},{\"source_id\":\"delivery_837\",\"detail\":\"Ad 28 historical performance in scope 345: 48 outcomes for 414.16 USD spend, 7.69% transfer failure rate.\"},{\"source_id\":\"ad-limit_709\",\"detail\":\"Signed booking for ad 29 in scope 345 at 62 USD.\"},{\"source_id\":\"ad-limit_707\",\"detail\":\"Signed booking for ad 28 in scope 345 at 131 USD.\"}]",
+    "rationale": "Ad 29 is the superior performer, yielding 64 outcomes compared to 48 for Ad 28 at the same historical spend level. Projecting the outcomes for the signed booking amounts (62 USD for Ad 29 vs 131 USD for Ad 28), Ad 29 yields approximately 9 outcomes (62/414.16 * 64 = 9.58) while Ad 28 yields approximately 15 outcomes (131/414.16 * 48 = 15.18). However, the request mandates booking at most one complete block. Ad 29 is selected as it is the most efficient ad variant and fits within the testing allowance and total budget constraints."
+  },
+  "trace": {
+    "case_id": "case_63",
+    "campaign_id": "campaign_06",
+    "as_of": "2026-03-13",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_438",
+    "campaign_id": "campaign_13",
+    "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-10",
+    "decision_deadline": "2026-04-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_438",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.3042,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8327,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_163\",\"element\":\"ad_copy\",\"proposed_change\":\"Retain the opening line 'Open the preview and check both publishing destinations.'\",\"reference\":\"ab-test_438\",\"reason\":\"The addition of the instructional opening line combined with the 'Learn More' CTA significantly improved performance, reducing cost per outcome from 8.30 USD to 3.83 USD.\",\"source_id\":\"ab-test_438\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_438\",\"arms\":[\"ad_58\",\"ad_163\"],\"varied\":[\"ad_copy opening line\",\"CTA\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\"],\"finding\":\"The treatment (ad_163) outperformed the control (ad_58) by reducing the cost per first confirmed cross-post by over 50% while maintaining a failure rate below the 12% threshold.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_438\",\"detail\":\"Comparison of ad_58 and ad_163 in US Eastern shows ad_163 is significantly more efficient.\"},{\"source_id\":\"secondary-report_695\",\"detail\":\"Confirmed failure rate for ad_163 is 10.81%, meeting the <12% requirement.\"}]",
+    "rationale": "Ad_163 demonstrated superior performance in the US Eastern region with a cost per outcome of 3.83 USD compared to 8.30 USD for the control. Both ads met the secondary metric guardrail of <12% failure rate. Given the budget of 135 USD, we are allocating the full amount to ad_163 to maximize outcomes."
+  },
+  "trace": {
+    "case_id": "case_438",
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-10",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

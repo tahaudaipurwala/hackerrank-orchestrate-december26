@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_145",
+    "campaign_id": "campaign_20",
+    "question": "The California Nike team has reserved one Air Monarch IV media block. Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it. Count an eligible paid and fulfilled Air Monarch IV order after the return window if it was kept. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-09-25",
+    "decision_deadline": "2026-09-28",
+    "budget_usd": "125",
+    "objective": "net_value",
+    "success_event": "retained_eligible_air_monarch_iv_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "2.00",
+    "secondary_metric": "eligible_air_monarch_iv_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_145",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "125",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"net_value\",\"value\":5746.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":289,\"primary\":{\"name\":\"net_value\",\"value\":4624.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_749\",\"detail\":\"Contribution for ad_92 is 28.00 USD per order.\"},{\"source_id\":\"ad-limit_751\",\"detail\":\"Contribution for ad_93 is 18.00 USD per order.\"}]",
+    "rationale": "Projected outcomes for ad_92 (18 outcomes) and ad_93 (24 outcomes) were calculated based on historical performance. Ad_92 yields a higher net value per order ($26.00 vs $16.00 after incentive). However, the reservation price of $125 exceeds the projected net contribution for both variants, resulting in negative net value. Therefore, no allocation is recommended."
+  },
+  "trace": {
+    "case_id": "case_145",
+    "campaign_id": "campaign_20",
+    "as_of": "2026-09-25",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

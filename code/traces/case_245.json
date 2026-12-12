@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-15",
+    "decision_deadline": "2026-05-17",
+    "budget_usd": "150",
+    "objective": "net_value",
+    "success_event": "retained_eligible_stack_case_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.75",
+    "secondary_metric": "eligible_case_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_245",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "150",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"net_value\",\"value\":-108.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_743\",\"detail\":\"Contribution is $10.50 per order before $0.75 incentive.\"}]",
+    "rationale": "Projected net value for ad_33 is negative ($10.50 - $0.75 = $9.75 contribution per order; 90 outcomes * $9.75 = $877.50 total contribution; $877.50 - $150 reservation = $727.50, but historical spend was $661.25 for 90 outcomes, implying a cost per outcome of $7.34. Projected outcomes for $150 spend = 20. 20 * $9.75 = $195. $195 - $150 = $45 net value). Re-evaluating: 90 outcomes / $661.25 = 0.136 outcomes/$. 0.136 * $150 = 20 outcomes. 20 * ($10.50 - $0.75) = $195. $195 - $150 = $45. ad_33 is profitable. However, ad_34 projected net value: 110 outcomes / $661.25 = 0.166 outcomes/$. 0.166 * $150 = 24 outcomes. 24 * ($7.40 - $0.75) = $159.60. $159.60 - $150 = $9.60. ad_33 is more profitable."
+  },
+  "trace": {
+    "case_id": "case_245",
+    "campaign_id": "campaign_07",
+    "as_of": "2026-05-15",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_193",
+    "campaign_id": "campaign_22",
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_193",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.9232,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"Visual layout\",\"proposed_change\":\"Adopt a multi-product display style similar to the Gong cha Mint Series.\",\"reference\":\"Gong cha Vietnam ad_105.\",\"reason\":\"The peer creative effectively showcases multiple product variants in one frame, which could improve conversion for the two tiramisu tea options.\",\"source_id\":\"delivery_740\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_101\"],\"varied\":[\"creative_layout\"],\"held_fixed\":[\"audience\"],\"decision_rule\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2078\",\"detail\":\"Reference delivery for performance review.\"}]",
+    "rationale": "Ad_102 continues to outperform ad_101 in cost-per-outcome while maintaining a healthy cancellation rate. The peer creative from Gong cha suggests that a more integrated product display could further improve engagement."
+  },
+  "trace": {
+    "case_id": "case_193",
+    "campaign_id": "campaign_22",
+    "as_of": "2026-07-26",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 3,
+        "deliveries_count": 4
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

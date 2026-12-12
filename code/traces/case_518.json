@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_518",
+    "campaign_id": "campaign_27",
+    "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+    "as_of": "2026-05-07",
+    "decision_deadline": "2026-05-11",
+    "budget_usd": "160",
+    "objective": "net_value",
+    "success_event": "retained_order_with_featured_creme_bar",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "0.70",
+    "secondary_metric": "featured_bar_substitution_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_518",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":160.0,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"net_value\",\"value\":234.15,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":160.0,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"net_value\",\"value\":209.7,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1218\",\"detail\":\"Historical performance for ad_127: 126 outcomes / 630.14 USD = 0.1999 qualifying outcomes per dollar.\"},{\"source_id\":\"delivery_1219\",\"detail\":\"Historical performance for ad_128: 154 outcomes / 630.14 USD = 0.2443 qualifying outcomes per dollar.\"},{\"source_id\":\"ad-limit_764\",\"detail\":\"Finance terms for ad_127: 8.15 USD contribution per order.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"Finance terms for ad_128: 6.10 USD contribution per order.\"}]",
+    "rationale": "Ad_127 is selected for the full $160 allocation because it yields a higher projected net value of $234.15 compared to $209.70 for ad_128. Projections were calculated by multiplying the $160 reservation by historical outcomes per dollar (0.1999 for ad_127; 0.2443 for ad_128), rounding down to 31 and 39 outcomes respectively, and applying the formula: (outcomes * (contribution - 0.70)) - 160. Both ads met the substitution rate guardrail."
+  },
+  "trace": {
+    "case_id": "case_518",
+    "campaign_id": "campaign_27",
+    "as_of": "2026-05-07",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 1,
+      "input_tokens": 5158,
+      "output_tokens": 866
+    }
+  }
+}

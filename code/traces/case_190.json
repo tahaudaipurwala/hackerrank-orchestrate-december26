@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_190",
+    "campaign_id": "campaign_22",
+    "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-26",
+    "decision_deadline": "2026-07-28",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_190",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.3274,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"Visual composition\",\"proposed_change\":\"Incorporate a 'how-to-order' or 'menu availability' callout similar to the Gong cha Mint Series creative.\",\"reference\":\"Gong cha Vietnam ad_105 uses clear product groupings and seasonal thematic elements.\",\"reason\":\"The peer creative uses a clear, multi-product visual layout that helps drive engagement; applying this to CHAGEE's tiramisu teas could clarify the two-drink choice.\",\"source_id\":\"delivery_740\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_101\"],\"varied\":[\"creative_layout\"],\"held_fixed\":[\"audience\",\"placement\"],\"decision_rule\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2071\",\"detail\":\"Reference extract for delivery performance.\"},{\"source_id\":\"delivery_740\",\"detail\":\"Peer creative performance for Gong cha Mint Series.\"}]",
+    "rationale": "Ad_102 is the most efficient performer in the target scope (USD 4.33 CPA) and meets the cancellation rate guardrail. Gong cha's creative approach provides a strong benchmark for visual clarity."
+  },
+  "trace": {
+    "case_id": "case_190",
+    "campaign_id": "campaign_22",
+    "as_of": "2026-07-26",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 3,
+        "deliveries_count": 4
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 1,
+      "input_tokens": 18133,
+      "output_tokens": 2768
+    }
+  }
+}

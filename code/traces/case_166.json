@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_166",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.6091,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.668,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_224\"},\"spend_usd\":892.71,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3063,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"ad_copy\",\"proposed_change\":\"Include the opening instruction to run and verify the required workflow prior to publishing.\",\"reference\":\"Run the required workflow before publishing your first project.\",\"reason\":\"In ab-test_166, adding this single copy line increased verified first published projects from 99 to 225 and reduced cost per outcome from $10.61 to $4.67 while maintaining an 8.54% failure rate.\",\"source_id\":\"ab-test_166\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"ad_113\",\"ad_179\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Adding the opening instruction line 'Run the required workflow before publishing your first project.' reduced cost per outcome from $10.61 to $4.67 (225 vs. 99 verified projects) with a compliant post-publish verification failure rate of 8.54%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_166\",\"detail\":\"A/B test reported on 2025-12-12 confirming that adding the opening workflow instruction line improved performance in scope_223.\"},{\"source_id\":\"delivery_670\",\"detail\":\"Delivery for ad_179 in scope_223 achieving 225 verified outcomes at $4.67 cost per outcome and 8.54% failure rate.\"},{\"source_id\":\"delivery_669\",\"detail\":\"Control delivery for ad_113 in scope_223 yielding 99 verified outcomes at $10.61 cost per outcome and 8.80% failure rate.\"}]",
+    "rationale": "A/B test ab-test_166 confirms that adding the single opening instruction line 'Run the required workflow before publishing your first project.' drove a 127% increase in verified first published projects (225 vs. 99) and dropped cost per outcome from $10.61 to $4.67 in scope_223 while maintaining a safe post-publish failure rate of 8.54%. With scope_224 currently ineligible, the full $145 budget is allocated to ad_179 in scope_223. This creative framing can be repeated across future campaigns or tested in other regional audiences once made eligible."
+  },
+  "trace": {
+    "case_id": "case_166",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-07",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

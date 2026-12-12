@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_480",
+    "campaign_id": "campaign_13",
+    "question": "Which additional spend can we actually use for first verified two-channel cross-posts before the next operating cutoff? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+    "as_of": "2026-04-08",
+    "decision_deadline": "2026-04-11",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "first_confirmed_two_channel_cross_post",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "two_channel_publication_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_480",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"spend_usd\":392.72,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1674,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_956\"},\"spend_usd\":392.72,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.5523,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1773\",\"detail\":\"Confirmed performance for ad_58 in scope_955 shows a cost per outcome of 5.17 USD and a failure rate of 8.75%, meeting the 12% limit.\"},{\"source_id\":\"delivery_1774\",\"detail\":\"Confirmed performance for ad_61 in scope_956 shows a cost per outcome of 7.55 USD and a failure rate of 9.21%, meeting the 12% limit.\"},{\"source_id\":\"ad-limit_379\",\"detail\":\"Operations approval for scope_955 (ad_58) allows for 135 USD.\"},{\"source_id\":\"ad-limit_381\",\"detail\":\"Operations approval for scope_956 (ad_61) allows for 67 USD.\"}]",
+    "rationale": "The budget of 135 USD is fully allocated to ad_58 in scope_955 based on the operational limit provided in ad-limit_379. While ad_61 in scope_956 also meets the secondary metric limit, the total request budget of 135 USD is exhausted by the primary allocation to scope_955. No further budget is available for additional placements."
+  },
+  "trace": {
+    "case_id": "case_480",
+    "campaign_id": "campaign_13",
+    "as_of": "2026-04-08",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 2,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 7
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

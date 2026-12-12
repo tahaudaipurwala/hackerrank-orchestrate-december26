@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_37",
+    "campaign_id": "campaign_21",
+    "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+    "as_of": "2026-10-15",
+    "decision_deadline": "2026-10-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_first_app_order_from_new_install",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "seven_day_uninstall_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_37",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.7857,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.875,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"spend_usd\":1110.34,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.188,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1314\",\"detail\":\"ad_98 in scope_655 achieved a cost per outcome of 6.79 USD with a 7.91% uninstall rate.\"},{\"source_id\":\"delivery_1315\",\"detail\":\"ad_97 in scope_655 achieved a cost per outcome of 11.88 USD.\"},{\"source_id\":\"delivery_1316\",\"detail\":\"ad_98 in scope_656 achieved a cost per outcome of 20.19 USD.\"},{\"source_id\":\"outcome-report_2773\",\"detail\":\"Planning deck credits ad_98 as the primary driver for fulfilled first app orders.\"}]",
+    "rationale": "Ad_98 is the clear performer, delivering a significantly lower cost per fulfilled first app order (6.79 USD) compared to ad_97 (11.88 USD) in the Colorado market. Both variants meet the secondary metric guardrail of <10% uninstall rate. I have allocated the full available capacity for ad_98 in both Colorado (scope_655) and Texas (scope_656) to maximize performance within the provided budget constraints."
+  },
+  "trace": {
+    "case_id": "case_37",
+    "campaign_id": "campaign_21",
+    "as_of": "2026-10-15",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 5
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 6,
+      "input_tokens": 29187,
+      "output_tokens": 8436
+    }
+  }
+}

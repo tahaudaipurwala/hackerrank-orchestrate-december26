@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_613",
+    "campaign_id": "campaign_24",
+    "question": "The account team credits a single creative edit for the improvement in verified first published working projects. What can we claim and where could we repeat it? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-07",
+    "decision_deadline": "2026-02-10",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4764,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.1736,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_226\"},\"spend_usd\":665.84,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1707,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_180\",\"element\":\"call_to_action_and_copy\",\"proposed_change\":\"Isolate the addition of the 'Learn More' CTA button from the opening copy line in a controlled A/B test before attributing gains to a single edit.\",\"reference\":\"ad_copy line: 'Run the required workflow before publishing your first project.' vs CTA: 'Learn More'\",\"reason\":\"Test ab-test_613 bundled both an opening copy hook and a CTA change simultaneously, preventing single-factor attribution.\",\"source_id\":\"ab-test_613\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"ad_113\",\"ad_180\"],\"varied\":[\"ad_copy_opening_line\",\"cta_button\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm ad_180 reduced cost per verified first published working project from $10.17 to $4.48 while keeping the verification failure rate at 9.38% (<= 10%), but varied both ad copy and CTA button concurrently, meaning the lift cannot be isolated to a single edit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_613\",\"detail\":\"A/B test ab-test_613 reported on 2025-12-20 showed ad_180 outperforming ad_113 with 175 outcomes vs 77 outcomes at equal spend of $783.37, but varied both opening copy and CTA button.\"},{\"source_id\":\"delivery_673\",\"detail\":\"Delivery 673 for ad_180 in scope_225 confirmed 175 verified first published projects at $4.48 cost per outcome with a 9.38% post-publish failure rate.\"},{\"source_id\":\"delivery_672\",\"detail\":\"Delivery 672 for ad_113 in scope_225 confirmed 77 verified first published projects at $10.17 cost per outcome with an 8.80% post-publish failure rate.\"}]",
+    "rationale": "In A/B test ab-test_613, ad_180 demonstrated a significant improvement over ad_113, reducing the cost per verified first published project from $10.17 to $4.48 while satisfying the post-publish verification failure rate guardrail (9.38% vs 10% limit). However, the team cannot attribute this gain to a single creative edit because the test varied both the opening copy line and the CTA button ('Learn More') concurrently. The full eligible budget of $145 is allocated to ad_180 in scope_225 as the top-performing compliant ad variant."
+  },
+  "trace": {
+    "case_id": "case_613",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-07",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.8-flash": {
+      "calls": 1,
+      "input_tokens": 5728,
+      "output_tokens": 2378
+    }
+  }
+}

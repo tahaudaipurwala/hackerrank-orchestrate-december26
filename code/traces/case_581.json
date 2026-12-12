@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_581",
+    "campaign_id": "campaign_15",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_581",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4835,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4835,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"video_content\",\"proposed_change\":\"Ensure the festive get-together multipack video is used; retailer availability should be shown after the festive montage.\",\"reference\":\"ad_67\",\"reason\":\"Ad 67 meets the primary and secondary metrics and aligns with the required festive creative guidelines.\",\"source_id\":\"campaign_15\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2325\",\"detail\":\"Ad 67 achieved a cost per outcome of 4.48 USD with a cancellation rate of 5.0%.\"},{\"source_id\":\"delivery_2326\",\"detail\":\"Ad 68 achieved a cost per outcome of 4.48 USD with a cancellation rate of 6.0%.\"}]",
+    "rationale": "Both ads 67 and 68 meet the secondary metric limit of 8%. Ad 67 is recommended for the 145 USD allocation as it maintains a slightly lower cancellation rate (5.0% vs 6.0%) while delivering the same primary metric performance."
+  },
+  "trace": {
+    "case_id": "case_581",
+    "campaign_id": "campaign_15",
+    "as_of": "2026-12-18",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 3,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 2,
+      "input_tokens": 14069,
+      "output_tokens": 2451
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "request": {
+    "case_id": "case_519",
+    "campaign_id": "campaign_05",
+    "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+    "as_of": "2026-02-21",
+    "decision_deadline": "2026-02-24",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "unique_confirmed_intended_guide_download",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "failed_guide_delivery_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_519",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"spend_usd\":376.56,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.7287,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_985\"},\"spend_usd\":376.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.184,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_986\"},\"spend_usd\":376.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4867,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_987\"},\"spend_usd\":376.56,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.9886,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_05\",\"detail\":\"Campaign brief and request parameters evaluated at cutoff 2026-02-21.\"},{\"source_id\":\"scope_984\",\"detail\":\"Scope eligibility=1 and max_spend_usd=140.0.\"},{\"source_id\":\"scope_985\",\"detail\":\"Scope eligibility=1 and max_spend_usd=0.0.\"},{\"source_id\":\"scope_986\",\"detail\":\"Scope eligibility=1 and max_spend_usd=140.0.\"},{\"source_id\":\"scope_987\",\"detail\":\"Scope eligibility=0 and max_spend_usd=None.\"},{\"source_id\":\"delivery_1814\",\"detail\":\"Delivery for ad_24 in scope_984 with spend $376.56.\"},{\"source_id\":\"delivery_1815\",\"detail\":\"Delivery for ad_24 in scope_985 with spend $376.56.\"},{\"source_id\":\"delivery_1816\",\"detail\":\"Delivery for ad_25 in scope_986 with spend $376.56.\"},{\"source_id\":\"delivery_1817\",\"detail\":\"Delivery for ad_25 in scope_987 with spend $376.56.\"}]",
+    "rationale": "As of 2026-02-21, verified evidence meeting the failed_guide_delivery_rate (<= 8%) guardrail supports allocating ad_24 in scope_984 ($140). Remaining unallocated budget is $0 out of $140 after enforcing scope eligibility and spend caps."
+  },
+  "trace": {
+    "case_id": "case_519",
+    "campaign_id": "campaign_05",
+    "as_of": "2026-02-21",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 4,
+        "deliveries_count": 4,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "llm_unavailable_fallback",
+        "error": "All free-tier models unavailable: None"
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "case_id": "case_329",
+    "campaign_id": "campaign_16",
+    "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+    "as_of": "2026-05-21",
+    "decision_deadline": "2026-05-23",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_329",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_493\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_493\"},\"spend_usd\":335.76,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.798,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_494\"},\"spend_usd\":335.76,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.9971,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Ensure ad copy explicitly mentions the specific parlour location to reduce navigation friction and improve conversion alignment.\",\"reference\":null,\"reason\":\"The discrepancy between direction taps and purchases suggests users may be tapping for directions but failing to locate or visit the specific store.\",\"source_id\":\"outcome-report_2208\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_2208\",\"detail\":\"Reported 325 parlour direction taps vs 120 verified purchases for scope_493.\"},{\"source_id\":\"secondary-report_1135\",\"detail\":\"Invalid campaign code rate for scope_493 is 8.0%, which is within the 10% limit.\"}]",
+    "rationale": "Scope 493 (Parbhani) demonstrates a lower cost per outcome ($2.798) compared to Scope 494 (Nashik, $3.9971) while maintaining a healthy invalid code rate of 8.0%. The discrepancy between direction taps and purchases is likely due to navigation friction; therefore, the full $150 budget is allocated to the more efficient Parbhani scope to maximize verified in-store purchases."
+  },
+  "trace": {
+    "case_id": "case_329",
+    "campaign_id": "campaign_16",
+    "as_of": "2026-05-21",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 3,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": false,
+        "errors": [
+          "evidence_refs_json must cite at least one source_id."
+        ]
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 2,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_536",
+    "campaign_id": "campaign_23",
+    "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-23",
+    "decision_deadline": "2026-10-26",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "first_completed_assigned_test_mode_checkout",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "live_mode_misrouting_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "2"
+  },
+  "output": {
+    "case_id": "case_536",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.8739,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.6529,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_205\",\"element\":\"CTA\",\"proposed_change\":\"Test 'Get Started' vs current 'Sign Up' to optimize conversion flow.\",\"reference\":null,\"reason\":\"The current ad (ad_205) is the top performer with a CPA of $7.87. Testing a lower-friction CTA may further improve the conversion rate for the test-mode checkout.\",\"source_id\":\"delivery_2309\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_536\",\"arms\":[\"ad_205\",\"ad_204\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\"],\"finding\":\"ad_205 (Sign Up) outperformed ad_204 (Learn More) with a lower cost per outcome ($7.87 vs $10.65).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_205 (Sign Up)\",\"ad_205 (Get Started)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"ad_copy\",\"video_creative\",\"audience\",\"placement\"],\"decision_rule\":\"Allocate to the variant with the lower cost per completed test checkout.\",\"estimated_cost_usd\":140.0,\"available_for_test_usd\":140.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2309\",\"detail\":\"Confirmed ad_205 as the superior performer with 46 outcomes at $7.87 CPA.\"},{\"source_id\":\"delivery_2310\",\"detail\":\"Confirmed ad_204 performance with 34 outcomes at $10.65 CPA.\"},{\"source_id\":\"outcome-report_5244\",\"detail\":\"Confirmed 46 qualifying outcomes for ad_205 as of 2026-10-23.\"}]",
+    "rationale": "Ad_205 is the clear winner based on primary metric (CPA $7.87 vs $10.65) and meets all secondary guardrails (0% misrouting). The full budget of $140 is allocated to ad_205 for the US Eastern scope to maximize outcomes. A follow-up test is proposed to iterate on the CTA for further optimization."
+  },
+  "trace": {
+    "case_id": "case_536",
+    "campaign_id": "campaign_23",
+    "as_of": "2026-10-23",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 11
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

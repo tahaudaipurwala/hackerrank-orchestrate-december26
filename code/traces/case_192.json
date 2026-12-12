@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_192",
+    "campaign_id": "campaign_25",
+    "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-07-16",
+    "decision_deadline": "2026-07-19",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.4453,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.9378,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"video_segment\",\"proposed_change\":\"Test a tighter crop on the 00:03-00:05 segment to emphasize the clip fit against the ear while the runner is in motion.\",\"reference\":\"ad_201\",\"reason\":\"Ad_201 outperformed ad_200 in the California feed placement.\",\"source_id\":\"delivery_2073\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"ad_200\",\"ad_201\"],\"varied\":[\"creative_asset\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\"],\"finding\":\"ad_201 achieved a lower cost per retained order (9.94 USD) compared to ad_200 (13.45 USD).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current_ad_201\",\"cropped_ad_201\"],\"varied\":[\"video_framing\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"Roll out the version with the lowest cost per retained order after 7 days of testing.\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":150.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2073\",\"detail\":\"Confirmed ad_201 performance in California feed.\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"Confirmed trafficking handoff for California feed.\"}]",
+    "rationale": "Ad_201 is the top performer in the California feed placement. We are allocating the full 150 USD budget to this variant."
+  },
+  "trace": {
+    "case_id": "case_192",
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-16",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

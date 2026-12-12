@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_228",
+    "campaign_id": "campaign_24",
+    "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-02-06",
+    "decision_deadline": "2026-02-09",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_228",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.1302,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.5615,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_116\",\"scope\":{\"scope_id\":\"scope_1175\"},\"spend_usd\":541.75,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.3735,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_199\",\"element\":\"video_creative\",\"proposed_change\":\"Maintain the opening footage showing the shift-sorting problem in group chat transitioning directly into the prompt and populated schedule dashboard.\",\"reference\":\"00:00-00:06\",\"reason\":\"ad_199 tested the opening sequence (00:00-00:05) and achieved a lower CPO of $15.13 vs $20.56 for ad_198, while meeting the verification failure rate limit at 6.45%.\",\"source_id\":\"delivery_2090\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_228\",\"arms\":[\"ad_198\",\"ad_199\"],\"varied\":[\"video_playback_window\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"ad_199 delivering the early window achieved a superior cost per verified outcome of $15.13 versus $20.56 for ad_198, with both variants comfortably meeting the <=10% secondary failure rate threshold.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_199_control\",\"ad_199_variant_cta\"],\"varied\":[\"call_to_action\"],\"held_fixed\":[\"opening_cue\",\"audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"Adopt the test variant if it reduces cost per verified published project while maintaining post_publish_verification_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2090\",\"detail\":\"ad_199 in scope_1174 spent $801.90 with 53 outcomes, achieving a confirmed CPO of $15.1302 and 6.45% verification failure rate.\"},{\"source_id\":\"delivery_2091\",\"detail\":\"ad_198 in scope_1174 spent $801.90 with 39 outcomes, achieving a confirmed CPO of $20.5615 and 7.35% verification failure rate.\"},{\"source_id\":\"ab-test_228\",\"detail\":\"Randomized comparison between ad_198 and ad_199 showing ad_199 outperformed ad_198 on cost per outcome.\"},{\"source_id\":\"ad-limit_813\",\"detail\":\"Trafficking handoff cap of $145.00 for ad_199 in scope_1174 effective 2026-02-05.\"}]",
+    "rationale": "In scope_1174, ad_199 outperformed ad_198 with a confirmed CPO of $15.13 vs $20.56 and a post-publish verification failure rate of 6.45% vs 7.35%, both meeting the 10% guardrail limit. Scope_1175 is marked ineligible. Following the recommended baseline allocation and signed handoff ad-limit_813, the entire $145 budget is allocated to ad_199 in scope_1174."
+  },
+  "trace": {
+    "case_id": "case_228",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-06",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.8-flash": {
+      "calls": 1,
+      "input_tokens": 17477,
+      "output_tokens": 7276
+    }
+  }
+}

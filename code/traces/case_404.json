@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_404",
+    "campaign_id": "campaign_15",
+    "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘should retailer availability appear before the festive montage?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-16",
+    "decision_deadline": "2026-12-19",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_404",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1427\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1428\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1427\"},\"spend_usd\":1137.92,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.7733,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1428\"},\"spend_usd\":1137.92,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Retailer availability first\",\"Festive montage first\"],\"varied\":[\"Creative sequence\"],\"held_fixed\":[\"Audience\",\"Platform\"],\"decision_rule\":\"Evaluate if sequence change improves cost per outcome.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_578\",\"detail\":\"Signed spend clearance for ad_67 in scope_1427 is $87.\"},{\"source_id\":\"ad-limit_579\",\"detail\":\"Signed spend clearance for ad_68 in scope_1428 is $83.\"}]",
+    "rationale": "Allocations are adjusted to fit the $145 budget while respecting signed spend limits. The proposed creative test is pending and does not affect current spend."
+  },
+  "trace": {
+    "case_id": "case_404",
+    "campaign_id": "campaign_15",
+    "as_of": "2026-12-16",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

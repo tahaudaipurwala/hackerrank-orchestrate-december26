@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_305",
+    "campaign_id": "campaign_01",
+    "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-01-29",
+    "decision_deadline": "2026-02-01",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_kit_request",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "kit_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_305",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.1508,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_213\",\"element\":\"Visual\",\"proposed_change\":\"Replace the current studio pose with a clear, instructional graphic showing the specific wall-anchor hardware kit components.\",\"reference\":null,\"reason\":\"The current visual is a staged studio pose that does not clearly demonstrate the product offer (the kit itself), which may improve conversion clarity.\",\"source_id\":\"ad_213\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_305\",\"arms\":[\"ad_213\",\"ad_212\"],\"varied\":[\"ad_variant_id\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\"],\"finding\":\"ad_213 outperformed ad_212 with a lower cost per outcome (14.07 USD vs 19.15 USD) while maintaining a lower rejection rate (8.82% vs 9.8%).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_213 (Control)\",\"ad_213_variant (Instructional Graphic)\"],\"varied\":[\"Visual\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"If the instructional graphic reduces cost per outcome by >5% while keeping rejection rate <= 12%, adopt the new visual.\",\"estimated_cost_usd\":120.0,\"available_for_test_usd\":120.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2166\",\"detail\":\"Confirmed performance for ad_213 in scope_1229.\"},{\"source_id\":\"delivery_2167\",\"detail\":\"Confirmed performance for ad_212 in scope_1229.\"},{\"source_id\":\"ad-limit_891\",\"detail\":\"Trafficking handoff confirms ad_213 is approved for the model-check education slot.\"}]",
+    "rationale": "Ad_213 is the clear winner of the analyzed test, delivering a lower cost per outcome and meeting all secondary safety metrics. Per the trafficking handoff, ad_213 is approved for the New York placement. The full budget of 120 USD is allocated to ad_213 to maximize performance within the current scope."
+  },
+  "trace": {
+    "case_id": "case_305",
+    "campaign_id": "campaign_01",
+    "as_of": "2026-01-29",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 9
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

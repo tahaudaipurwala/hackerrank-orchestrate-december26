@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_457",
+    "campaign_id": "campaign_16",
+    "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+    "as_of": "2026-05-22",
+    "decision_deadline": "2026-05-24",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_eligible_in_store_purchase",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "invalid_campaign_code_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_457",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3381,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.3485,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"storefront_image\",\"proposed_change\":\"Display only the top 76% of the storefront photo height as per cleared artwork requirements.\",\"reference\":\"ad-limit_705, ad-limit_706\",\"reason\":\"This is the only cleared render of the storefront photo for the Nashik placement; artwork showing other store addresses is excluded.\",\"source_id\":\"ad-limit_705\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_457\",\"arms\":[\"ad_71\",\"ad_167\"],\"varied\":[\"caption_prefix\"],\"held_fixed\":[\"offer\",\"cta\",\"media\",\"market\",\"channel\"],\"finding\":\"Ad 167 (with the Panchvati-specific prefix) significantly outperformed Ad 71 in cost efficiency (USD 4.35 vs USD 7.34 per outcome) while maintaining a lower invalid code rate.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_619\",\"detail\":\"Ad 167 achieved a cost per outcome of 2.47 USD in its second treatment batch.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"Mandates the use of the top 76% crop of the storefront image for Nashik placements.\"}]",
+    "rationale": "Ad 167 is selected for the full budget allocation of 150 USD due to its superior performance in the Nashik scope (scope_189) compared to Ad 71. The assignment audit confirms one eligible purchase per campaign code, and all secondary metrics remain within the 10% limit. The creative must strictly adhere to the 76% height crop requirement for the storefront image."
+  },
+  "trace": {
+    "case_id": "case_457",
+    "campaign_id": "campaign_16",
+    "as_of": "2026-05-22",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 4,
+        "ab_tests_count": 3
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

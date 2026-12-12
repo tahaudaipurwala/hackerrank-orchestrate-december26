@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_408",
+    "campaign_id": "campaign_24",
+    "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+    "as_of": "2026-02-08",
+    "decision_deadline": "2026-02-11",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_published_working_project",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "post_publish_verification_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_408",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5474,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":11.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.1714,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_537\"},\"spend_usd\":648.0,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_1130\",\"detail\":\"Delivery 1130 for ad_113 had a primary cost per outcome of $4.5474 but failed the guardrail with an 11.0% failure rate.\"},{\"source_id\":\"secondary-report_1199\",\"detail\":\"Secondary report 1199 recorded 66 failures out of 600 (11.0%), exceeding the 10.0% cap.\"},{\"source_id\":\"delivery_1131\",\"detail\":\"Delivery 1131 for ad_114 met the guardrail with an 8.0% failure rate and a confirmed cost per outcome of $6.1714.\"}]",
+    "rationale": "Although ad_113 in scope_536 showed a lower raw cost per outcome ($4.5474), it violated the secondary guardrail with an 11.0% post-publish verification failure rate. Variant ad_114 in eligible scope_536 met the guardrail limit at 8.0% failure rate with 84 verified outcomes ($6.1714 per outcome). Therefore, the full $145 budget is awarded to ad_114 in scope_536."
+  },
+  "trace": {
+    "case_id": "case_408",
+    "campaign_id": "campaign_24",
+    "as_of": "2026-02-08",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.8-flash": {
+      "calls": 1,
+      "input_tokens": 12602,
+      "output_tokens": 7632
+    }
+  }
+}

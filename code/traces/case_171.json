@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_171",
+    "campaign_id": "campaign_15",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+    "as_of": "2026-12-18",
+    "decision_deadline": "2026-12-21",
+    "budget_usd": "145",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_featured_multipack_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "stock_related_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_171",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1151\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5965,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5965,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"video_structure\",\"proposed_change\":\"Ensure retailer availability messaging is prioritized before the festive montage.\",\"reference\":\"00:00-00:06\",\"reason\":\"The campaign requires the creative to use the weekend retailer availability multipack video; ad_67 aligns with the required messaging and meets performance guardrails.\",\"source_id\":\"campaign_15\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2058\",\"detail\":\"ad_67 performed with a cost per outcome of 4.59 USD and a cancellation rate of 5.0%, meeting the 8% limit.\"},{\"source_id\":\"delivery_2059\",\"detail\":\"ad_68 performed with a cost per outcome of 4.59 USD and a cancellation rate of 6.0%, meeting the 8% limit.\"}]",
+    "rationale": "Ad_67 is selected for the full allocation of 145 USD as it meets all performance guardrails and aligns with the required creative messaging for retailer availability. Both ad_67 and ad_68 performed identically in primary metrics, but ad_67 demonstrated a lower cancellation rate (5.0% vs 6.0%)."
+  },
+  "trace": {
+    "case_id": "case_171",
+    "campaign_id": "campaign_15",
+    "as_of": "2026-12-18",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 5
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

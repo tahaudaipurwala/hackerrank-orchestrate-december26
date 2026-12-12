@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_328",
+    "campaign_id": "campaign_25",
+    "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-14",
+    "decision_deadline": "2026-07-17",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_328",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7968,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"spend_usd\":751.77,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5687,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.7843,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":14.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"video_content\",\"proposed_change\":\"Ensure the first shot (00:00-00:02) explicitly demonstrates the ear fit of the Soundgear Clips while maintaining the current everyday use case.\",\"reference\":\"ad_118\",\"reason\":\"Current high-performing ads like ad_118 demonstrate the product early, which helps qualify the audience for open-ear fit expectations.\",\"source_id\":\"ad_118\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (Current ad_118)\",\"Test (New creative with ear-fit focus in first 2 seconds)\"],\"varied\":[\"First 2 seconds of video\"],\"held_fixed\":[\"Use case\",\"CTA\",\"Targeting\"],\"decision_rule\":\"If the test variant achieves a lower cost per retained order while maintaining a return rate <= 10%, roll out to full budget.\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":150.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2413\",\"detail\":\"ad_117 meets secondary metric limit (6.45% <= 10%).\"},{\"source_id\":\"delivery_2414\",\"detail\":\"ad_118 meets secondary metric limit (6.67% <= 10%).\"},{\"source_id\":\"delivery_2415\",\"detail\":\"ad_121 fails secondary metric limit (14.94% > 10%) and is excluded from further funding.\"}]",
+    "rationale": "Budget is allocated to ad_117 and ad_118 as they are the only variants meeting the secondary return rate guardrail. Ad_121 is excluded due to a 14.94% return rate. The proposed creative test is recommended to optimize the first 2 seconds of the video for ear-fit clarity, which is critical for open-ear earbud shoppers."
+  },
+  "trace": {
+    "case_id": "case_328",
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-14",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 9
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

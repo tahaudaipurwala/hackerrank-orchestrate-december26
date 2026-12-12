@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_379",
+    "campaign_id": "campaign_29",
+    "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+    "as_of": "2026-10-08",
+    "decision_deadline": "2026-10-11",
+    "budget_usd": "125",
+    "objective": "cost_per_outcome",
+    "success_event": "first_submitted_review_of_passing_agent_change",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_exercise_test_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "12"
+  },
+  "output": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.2632,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.2657,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_207\",\"element\":\"CTA\",\"proposed_change\":\"Test 'Learn More' vs 'Sign Up' to optimize conversion flow.\",\"reference\":null,\"reason\":null,\"source_id\":null}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_379\",\"arms\":[\"ad_206\",\"ad_207\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\"],\"finding\":\"ad_207 outperformed ad_206 in cost per outcome (11.27 vs 15.26).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_207_control\",\"ad_207_variant\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"creative\",\"audience\"],\"decision_rule\":\"Test CTA button label to improve click-to-review conversion.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"outcome-report_5249\",\"detail\":\"Confirmed 42 outcomes for ad_207.\"},{\"source_id\":\"ad-limit_862\",\"detail\":\"Confirmed clearance for work-session slot.\"}]",
+    "rationale": "ad_207 is the top performer with a lower cost per outcome of 11.27 USD and a passing secondary metric. We are allocating the full 125 USD to this variant."
+  },
+  "trace": {
+    "case_id": "case_379",
+    "campaign_id": "campaign_29",
+    "as_of": "2026-10-08",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 5,
+      "input_tokens": 38854,
+      "output_tokens": 6320
+    }
+  }
+}

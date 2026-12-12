@@ -1,0 +1,57 @@
+{
+  "request": {
+    "case_id": "case_614",
+    "campaign_id": "campaign_04",
+    "question": "A Secret Santa placement has opened in Greater London. Use the live production sign-off and the actual footage to decide which current cut can run. Explain what you would keep in a shorter version. Count only eligible gift claims confirmed for dispatch.",
+    "as_of": "2026-12-11",
+    "decision_deadline": "2026-12-13",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "confirmed_eligible_gift_claim",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "rejected_eligible_area_claim_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_614",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":19}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3489,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3489,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"video_cut\",\"proposed_change\":\"Retain the postal worker holding the purple sign (00:02-00:04) and the physical Postal Service sign. Remove any animated-only cards to align with the live production sign-off.\",\"reference\":\"00:02-00:04\",\"reason\":\"Aligns with the cleared talent window and physical booth requirements for the Greater London placement.\",\"source_id\":\"ad-limit_680\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_680\",\"detail\":\"Talent window cleared for live postal booth; requires physical sign and presenter's purple board.\"},{\"source_id\":\"delivery_2363\",\"detail\":\"Confirmed primary and secondary metrics for ad_21 within scope_1373.\"},{\"source_id\":\"delivery_2364\",\"detail\":\"Confirmed primary and secondary metrics for ad_23 within scope_1373.\"}]",
+    "rationale": "Both ad_21 and ad_23 meet the secondary metric guardrail (rejected claim rate <= 8%). Per the latest ad limits (ad-limit_680 and ad-limit_683), the budget is allocated to prioritize the live postal booth creative requirements. The total budget of 135 USD is fully utilized across these two variants."
+  },
+  "trace": {
+    "case_id": "case_614",
+    "campaign_id": "campaign_04",
+    "as_of": "2026-12-11",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 1,
+      "input_tokens": 10435,
+      "output_tokens": 933
+    }
+  }
+}

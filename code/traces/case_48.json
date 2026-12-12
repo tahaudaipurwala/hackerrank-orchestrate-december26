@@ -1,0 +1,54 @@
+{
+  "request": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-16",
+    "decision_deadline": "2026-01-20",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "output": {
+    "case_id": "case_48",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.7809,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4236,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_160\",\"element\":\"ad_copy\",\"proposed_change\":\"Retain the opening line 'See which team owns a charge before your next AI-spend review.'\",\"reference\":\"ab-test_48\",\"reason\":\"The treatment (ad_160) significantly outperformed the control (ad_54) in cost per attended demo (3.42 vs 7.78) while maintaining a qualified no-show rate below the 20% limit.\",\"source_id\":\"ab-test_48\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_48\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"media asset\",\"offer\",\"CTA\"],\"finding\":\"The treatment (ad_160) achieved a lower cost per attended demo compared to the control (ad_54).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_48\",\"detail\":\"Comparison of ad_54 and ad_160 in Northeast region shows superior performance for ad_160.\"}]",
+    "rationale": "Ad_160 demonstrated superior efficiency in driving attended qualified demos compared to ad_54. Both ads met the secondary metric guardrail of <20% no-show rate. We are allocating the full budget to the winning variant."
+  },
+  "trace": {
+    "case_id": "case_48",
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-16",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {
+    "gemini-3.1-flash-lite": {
+      "calls": 2,
+      "input_tokens": 19911,
+      "output_tokens": 4236
+    }
+  }
+}

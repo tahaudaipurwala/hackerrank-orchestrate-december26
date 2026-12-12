@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_123",
+    "campaign_id": "campaign_22",
+    "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+    "as_of": "2026-07-25",
+    "decision_deadline": "2026-07-27",
+    "budget_usd": "135",
+    "objective": "cost_per_outcome",
+    "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "paid_pickup_cancellation_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "8"
+  },
+  "output": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7411,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Include the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' to set clear expectations for the user.\",\"reference\":\"ad_176\",\"reason\":\"The addition of this opening line in the A/B test resulted in a significantly lower cost per outcome (3.74 USD vs 7.77 USD) compared to the control.\",\"source_id\":\"ab-test_123\"},{\"ad_variant_id\":null,\"element\":\"cta\",\"proposed_change\":\"Include a 'Learn More' CTA button.\",\"reference\":\"ad_176\",\"reason\":\"The inclusion of the 'Learn More' CTA in the treatment arm correlated with improved conversion efficiency.\",\"source_id\":\"ab-test_123\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_123\",\"arms\":[\"ad_102\",\"ad_176\"],\"varied\":[\"opening_copy\",\"cta\"],\"held_fixed\":[\"audience\",\"platform\",\"media_asset\",\"offer\"],\"finding\":\"The treatment (ad_176) outperformed the control (ad_102) by reducing the cost per fulfilled order from 7.77 USD to 3.74 USD while maintaining a cancellation rate below the 8% limit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_123\",\"detail\":\"A/B test comparing ad_102 and ad_176 in Los Angeles showed superior performance for ad_176.\"},{\"source_id\":\"outcome-report_1378\",\"detail\":\"Confirmed 162 fulfilled paid orders for ad_176.\"},{\"source_id\":\"secondary-report_756\",\"detail\":\"Confirmed 7.5% cancellation rate for ad_176, meeting the <8% requirement.\"}]",
+    "rationale": "Ad_176 demonstrated significantly higher efficiency with a cost per outcome of 3.74 USD compared to 7.77 USD for the control (ad_102). Both ads met the secondary metric guardrail of <8% cancellation rate. Given the budget of 135 USD, we are allocating the full amount to the winning variant (ad_176) in the eligible scope (scope_217)."
+  },
+  "trace": {
+    "case_id": "case_123",
+    "campaign_id": "campaign_22",
+    "as_of": "2026-07-25",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 2
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

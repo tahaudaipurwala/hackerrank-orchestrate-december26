@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_75",
+    "campaign_id": "campaign_12",
+    "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "output": {
+    "case_id": "case_75",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"visual_cue\",\"proposed_change\":\"Ensure the UI card interface showing team, project, or key-level ownership breakdown remains visible.\",\"reference\":\"ad-limit_638\",\"reason\":\"The placement requires specific artwork showing ownership breakdown to maintain relevance for the finance audience.\",\"source_id\":\"ad-limit_638\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_638\",\"detail\":\"Placement sign-off requires artwork showing team/project/key-level ownership breakdown.\"}]",
+    "rationale": "Ad_54 is eligible and meets the secondary metric guardrail. The artwork must retain the ownership breakdown visual cue as per the placement sign-off requirements."
+  },
+  "trace": {
+    "case_id": "case_75",
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-15",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

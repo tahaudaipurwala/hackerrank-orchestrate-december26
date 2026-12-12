@@ -1,0 +1,48 @@
+{
+  "request": {
+    "case_id": "case_302",
+    "campaign_id": "campaign_25",
+    "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+    "as_of": "2026-07-17",
+    "decision_deadline": "2026-07-20",
+    "budget_usd": "150",
+    "objective": "cost_per_outcome",
+    "success_event": "retained_eligible_soundgear_clips_order",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "eligible_soundgear_clips_return_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_302",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.6675,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0957,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"copy\",\"proposed_change\":\"Maintain the current copy edit as it is driving a significantly lower CPA (6.10 USD) compared to the control (10.67 USD).\",\"reference\":\"ad_181\",\"reason\":\"The treatment ad_181 is performing better than the control ad_117.\",\"source_id\":\"delivery_679\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"ad_117\",\"ad_181\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\"],\"finding\":\"ad_181 (treatment) achieved a lower CPA (6.10 USD) than ad_117 (control, 10.67 USD).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_679\",\"detail\":\"Confirmed performance for ad_181 in California.\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"Return rate for ad_181 is pending settlement.\"}]",
+    "rationale": "While ad_181 is performing better, its return rate is pending (settles 2026-07-21). Per guardrail rules, we cannot fund a rollout based on pending secondary metrics. We are allocating the budget to the control ad_117 which has a confirmed return rate of 9.32%."
+  },
+  "trace": {
+    "case_id": "case_302",
+    "campaign_id": "campaign_25",
+    "as_of": "2026-07-17",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "batch_size": 5,
+        "scopes_count": 2,
+        "deliveries_count": 3
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "batched": true,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

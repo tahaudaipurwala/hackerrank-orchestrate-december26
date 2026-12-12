@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_592",
+    "campaign_id": "campaign_17",
+    "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+    "as_of": "2026-04-22",
+    "decision_deadline": "2026-04-26",
+    "budget_usd": "204",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "dealer_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "18"
+  },
+  "output": {
+    "case_id": "case_592",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": "57",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5217,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"spend_usd\":104.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4667,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"CTA\",\"proposed_change\":\"Update CTA to 'Book Test Drive' to provide a clearer booking cue as requested.\",\"reference\":null,\"reason\":\"Current CTAs like 'Learn More' or 'See Details' are ambiguous for driving test drive attendance.\",\"source_id\":\"case_592\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_76 (current CTA)\",\"ad_76 (updated 'Book Test Drive' CTA)\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"ad_copy\",\"visuals\",\"scope\"],\"decision_rule\":\"Switch to the variant with the lower cost per attended test drive, provided the dealer_no_show_rate remains <= 18%.\",\"estimated_cost_usd\":56.0,\"available_for_test_usd\":57.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_792\",\"detail\":\"ad_75 in scope_315 met secondary metric (16% <= 18%) with 23 outcomes.\"},{\"source_id\":\"delivery_793\",\"detail\":\"ad_76 in scope_316 met secondary metric (15.22% <= 18%) with 16 outcomes.\"},{\"source_id\":\"delivery_794\",\"detail\":\"ad_76 in scope_315 failed secondary metric (20.69% > 18%) and is excluded from rollout.\"}]",
+    "rationale": "Rollout budget is allocated to the high-performing ad+scope combinations that met the secondary metric limit. Ad_76 in scope_315 is excluded due to failing the no-show rate guardrail. The remaining unallocated budget is reserved for a proposed A/B test of the booking CTA to improve conversion clarity, which fits within the budget and deadline constraints."
+  },
+  "trace": {
+    "case_id": "case_592",
+    "campaign_id": "campaign_17",
+    "as_of": "2026-04-22",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 8
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

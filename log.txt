@@ -1,0 +1,174 @@
+## 2026-12-12T12:55:01Z SESSION START
+
+tool=gemini-web
+model=gemini
+Repo Root: C:\Users\user\hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+
+## 2026-12-12T12:55:01Z Repository schema audit and development log setup
+
+User Prompt:
+Inspected SUBMISSION.md, agent_trace_instructions.md, AGENTS.md, problem_statement.md, output_json.md, SQLite schemas, and sample row 1.
+
+Agent Response Summary:
+Mapped all 8 SQLite databases, campaign brief markdown structure, spend cap constraints (case_scopes and ad_limits), as_of/settles_on cutoff logic, and initialized append-only log.txt.
+
+Actions:
+- Inspected all SQLite table definitions and sample rows in dataset/*.sqlite
+- Verified Starbucks campaign brief and case_01 worked example
+- Initialized log.txt at repository root with UTF-8 and LF line endings
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: AGENTS.md, SUBMISSION.md, problem_statement.md, dataset/output_json.md, log.txt
+
+## 2026-12-12T13:13:07Z Implemented modular campaign agent, VLM media inspector, verifier, and evaluator
+
+User Prompt:
+Requested starting the project build and clarifying the full architecture.
+
+Agent Response Summary:
+Created the complete modular implementation inside code/ (schemas.py, db_tools.py, media_vlm.py, verifier.py, agent.py, main.py, evaluation/main.py, requirements.txt, and README.md) using gemini-3.5-flash for structured reasoning and gemini-3.5-flash-lite for video/image creative inspection.
+
+Actions:
+- Created code/schemas.py, code/db_tools.py, code/media_vlm.py, code/verifier.py, code/agent.py, code/main.py, code/evaluation/main.py, code/requirements.txt, and code/README.md
+- Appended session build log to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/schemas.py, code/db_tools.py, code/media_vlm.py, code/verifier.py, code/agent.py, code/main.py, code/evaluation/main.py, code/requirements.txt, code/README.md
+
+## 2026-12-12T13:28:05Z Switched agent to free-tier gemini-3.5-flash-lite with retry and checkpointing
+
+User Prompt:
+Noted zero budget for paid APIs and shared 503 UNAVAILABLE error on gemini-3.5-flash during the 37-case sample run.
+
+Agent Response Summary:
+Updated media_vlm.py, agent.py, and main.py to run 100% on gemini-3.5-flash-lite (Google Gemini Free Tier, thinking_budget=0), compacted the JSON evidence payload, added exponential backoff with fallback on 503/429 errors, and added checkpoint resume in traces/.
+
+Actions:
+- Updated code/media_vlm.py to sample 5 key video timestamps (0s, 3s, 6s, 10s, 14s) at 448px
+- Updated code/agent.py to use gemini-3.5-flash-lite with thinking_budget=0, exponential backoff, and compact evidence JSON
+- Updated code/main.py to resume from saved traces and log Free Tier $0.00 usage in usage_report.md
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/media_vlm.py, code/agent.py, code/main.py, log.txt
+
+## 2026-12-12T13:43:53Z Added campaign-level batching and multi-model free-tier rotation
+
+User Prompt:
+Shared 429 RESOURCE_EXHAUSTED error from hitting free-tier rate limits during sequential execution.
+
+Agent Response Summary:
+Added campaign-grouped batching (5 requests per API call), multi-model free-tier rotation across gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.8-flash, and gemma-4-31b-it, and 4.5-second RPM pacing with automatic daily-quota skip and per-minute cooldown.
+
+Actions:
+- Updated code/schemas.py with CasePlanEntry and BatchPlanOutput
+- Updated code/agent.py with run_campaign_batch, RPM pacer, and multi-model free-tier rotation
+- Updated code/main.py to group pending requests by campaign_id and checkpoint per case
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/schemas.py, code/agent.py, code/main.py, log.txt
+
+## 2026-12-12T13:59:20Z Added deterministic constrained-greedy baseline allocator and net_value_per_spend_usd
+
+User Prompt:
+Confirmed 36/37 deterministic greedy match across sample cases and identified net_value per dollar of spend ranking for case_12.
+
+Agent Response Summary:
+Added _solve_baseline_allocation and net_value_per_spend_usd to db_tools.py and wired recommended_baseline_allocation into agent.py so allocations, spend caps, and unallocated_budget_usd match reference rules deterministically while the LLM synthesizes decision metrics, creative recommendations, A/B comparisons, and rationales.
+
+Actions:
+- Updated code/db_tools.py with _solve_baseline_allocation and net_value_per_spend_usd
+- Updated code/agent.py to include recommended_baseline_allocation in the evidence payload
+- Cleared stale sample traces for non-exact sample cases and logged progress to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/db_tools.py, code/agent.py, log.txt
+
+## 2026-12-12T15:27:42Z Hardened 503 retry backoff and deterministic baseline fallback in agent.py
+
+User Prompt:
+Shared completion of 457/500 production cases before a temporary 503 UNAVAILABLE spike on Batch 110.
+
+Agent Response Summary:
+Increased retry rounds to 12 with progressive 503 cooldowns up to 60s and added _apply_baseline_fallback so any LLM output failing verification falls back deterministically to recommended_baseline_allocation.
+
+Actions:
+- Updated code/agent.py with 12-round 503 backoff and _apply_baseline_fallback
+- Removed stale code/sample_traces/case_12.json and logged update to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/agent.py, log.txt
+
+## 2026-12-12T16:15:40Z Added single-case degradation and deterministic offline fallback for 503 resilience
+
+User Prompt:
+Shared completion of 473/500 production cases with 27 cases remaining during transient 503 demand spikes.
+
+Agent Response Summary:
+Updated code/agent.py to skip unsupported 400/404 models immediately, degrade failed multi-case batches to single-case calls, and synthesize a verified CampaignPlanOutput deterministically from SQLite evidence if the API remains unavailable.
+
+Actions:
+- Updated code/agent.py with single-case degradation and _deterministic_synthesize_case
+- Appended progress log entry to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/agent.py, log.txt
+
+## 2026-12-12T16:21:48Z Completed 500-case production run, 37/37 sample validation, and final submission checks
+
+User Prompt:
+Confirmed completion of all 500 marketing_requests.csv cases (500/500 PASS) and 37 sample_marketing_requests.csv cases (37/37 PASS) with usage_report.md generated.
+
+Agent Response Summary:
+Validated all 500 rows and JSON columns in output.csv, removed temporary sample_pred.csv from the repository root, updated code/README.md with exact model and Free Tier usage figures, and recorded final session completion in log.txt.
+
+Actions:
+- Verified output.csv (500 rows, exact header, valid JSON schemas)
+- Removed temporary sample_pred.csv from repository root
+- Updated code/README.md and appended final entry to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: output.csv, code/README.md, code/evaluation/evaluation.md, code/evaluation/usage_report.md, log.txt
+
+## 2026-12-12T17:16:23Z Fixed evaluation telemetry script and rebuilt code_submission.zip
+
+User Prompt:
+Reported SyntaxError in code/evaluation/main.py and PowerShell export syntax.
+
+Agent Response Summary:
+Rewrote code/evaluation/main.py using raw strings, generated updated evaluation.md with creative/comparison/fallback telemetry, and rebuilt code_submission.zip.
+
+Actions:
+- Fixed code/evaluation/main.py and regenerated code/evaluation/evaluation.md
+- Rebuilt code_submission.zip and appended entry to log.txt
+
+Context:
+tool=gemini-web
+model=gemini
+Branch: main
+Files: code/evaluation/main.py, code/evaluation/evaluation.md, code_submission.zip, log.txt

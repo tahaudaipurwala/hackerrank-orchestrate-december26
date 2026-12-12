@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+    "as_of": "2026-08-27",
+    "decision_deadline": "2026-08-30",
+    "budget_usd": "120",
+    "objective": "cost_per_outcome",
+    "success_event": "verified_first_sandbox_campaign_published",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "first_sandbox_publish_failure_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "10"
+  },
+  "output": {
+    "case_id": "case_64",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"ad_copy\",\"proposed_change\":\"Place the high-level benefit (e.g., 'Drive revenue with LinkedIn Ads') before the draft-to-publish instructional step to improve engagement.\",\"reference\":null,\"reason\":\"Aligning the value proposition before the tactical instruction helps clarify the 'why' for B2B marketers before asking for the sandbox action.\",\"source_id\":null}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"secondary-report_2039\",\"detail\":\"Ad 132 achieved a 6.35% failure rate, which is superior to Ad 131's 7.84% failure rate, both meeting the <10% limit.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"Ad 132 is confirmed to use the required 'views-without-conversions' creative and copy.\"}]",
+    "rationale": "Ad 132 is selected for the Texas scope (scope_1089) because it demonstrates a lower failure rate (6.35%) compared to Ad 131 (7.84%) while meeting the required creative criteria. The New York scope (scope_1090) is ineligible. The full budget of USD 120 is allocated to Ad 132 to maximize performance within the Texas region."
+  },
+  "trace": {
+    "case_id": "case_64",
+    "campaign_id": "campaign_28",
+    "as_of": "2026-08-27",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 5
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_103",
+    "campaign_id": "campaign_12",
+    "question": "Finance wants to reserve the Northeast Ramp follow-up before the review closes. Which supplied ad is actually eligible for that slot and what should remain in the artwork? Check the current sign-off against both the artwork and CTA. Count an attended Token Spend Management demo once per qualifying company.",
+    "as_of": "2026-01-15",
+    "decision_deadline": "2026-01-19",
+    "budget_usd": "130",
+    "objective": "cost_per_outcome",
+    "success_event": "attended_qualified_token_spend_demo",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "qualified_demo_no_show_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "20"
+  },
+  "output": {
+    "case_id": "case_103",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"allocation_usd\":108}]",
+    "unallocated_budget_usd": "22",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"CTA\",\"proposed_change\":\"Ensure CTA is 'Request a demo' as required by the Northeast follow-up sign-off.\",\"reference\":\"ad-limit_644\",\"reason\":\"The current placement requires specific provider/model tracing and a 'Request a demo' CTA.\",\"source_id\":\"ad-limit_644\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_644\",\"detail\":\"Specifies that the Northeast follow-up must use provider and model dimensions and a 'Request a demo' CTA, with a max spend of 108 USD.\"},{\"source_id\":\"delivery_2009\",\"detail\":\"Ad 55 confirmed performance with a 16.98% no-show rate, meeting the <20% limit.\"}]",
+    "rationale": "Ad 55 is the only eligible creative for the Northeast follow-up as it aligns with the required provider/model tracing and 'Request a demo' CTA mandate (ad-limit_644). Ad 54 is ineligible as it focuses on ownership-awareness rather than the required provider-monitoring follow-up. The allocation is capped at 108 USD per the specific limit for this placement."
+  },
+  "trace": {
+    "case_id": "case_103",
+    "campaign_id": "campaign_12",
+    "as_of": "2026-01-15",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 2,
+        "deliveries_count": 3,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}

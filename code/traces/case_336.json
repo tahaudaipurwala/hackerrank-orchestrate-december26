@@ -1,0 +1,51 @@
+{
+  "request": {
+    "case_id": "case_336",
+    "campaign_id": "campaign_14",
+    "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2191 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+    "as_of": "2026-09-19",
+    "decision_deadline": "2026-09-21",
+    "budget_usd": "140",
+    "objective": "cost_per_outcome",
+    "success_event": "eligible_attributed_first_app_open",
+    "outcome_value_usd": "",
+    "incentive_cost_usd": "",
+    "secondary_metric": "install_eligibility_rejection_rate",
+    "secondary_operator": "<=",
+    "secondary_limit_pct": "5"
+  },
+  "output": {
+    "case_id": "case_336",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.3368,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.4933,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2188\",\"detail\":\"ad_63 in scope_1246 achieved a cost per outcome of 4.34 USD with a rejection rate of 2.56%.\"},{\"source_id\":\"delivery_2189\",\"detail\":\"ad_64 in scope_1246 achieved a cost per outcome of 5.49 USD with a rejection rate of 2.08%.\"}]",
+    "rationale": "ad_63 is the most efficient performer for eligible attributed first app opens in scope_1246, with a lower cost per outcome (4.34 USD) compared to ad_64 (5.49 USD). Both ads meet the secondary metric guardrail of <5% rejection rate. Therefore, the full budget of 140 USD is allocated to ad_63 in scope_1246."
+  },
+  "trace": {
+    "case_id": "case_336",
+    "campaign_id": "campaign_14",
+    "as_of": "2026-09-19",
+    "steps": [
+      {
+        "tool": "get_case_evidence",
+        "scopes_count": 3,
+        "deliveries_count": 4,
+        "ab_tests_count": 0
+      },
+      {
+        "tool": "inspect_media",
+        "ads_inspected": 6
+      },
+      {
+        "tool": "verify_allocation_plan",
+        "attempt": 1,
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "usage_delta": {}
+}
