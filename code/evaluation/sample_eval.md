@@ -1,7 +1,10 @@
 # Campaign Agent Evaluation Report
 
 - **Total Evaluated Cases:** 37
-- **Passed:** 37 / 37
+- **Passed:** 37 / 37 (100.0% Guardrail & Schema Compliance)
+- **Cases with Creative Recommendations:** 11 / 37
+- **Cases with A/B Comparisons:** 11 / 37
+- **Degraded Fallback Traces:** 0 / 37
 
 | Case ID | Verdict | Budget & Guardrail Check | Trace & Evidence Check | Notes |
 | --- | --- | --- | --- | --- |
